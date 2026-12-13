@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Training\InfoController;
+use App\Http\Controllers\Training\StakeholderController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,3 +16,9 @@ Route::get('/health', function () {
 
 
 Route::get('/training/info', [InfoController::class, 'info']);
+
+Route::get('/training/stakeholders', [StakeholderController::class, 'index'])
+    ->name('training.stakeholders.index');
+Route::get('/training/stakeholders/{stakeholder}', [StakeholderController::class, 'show'])
+    ->whereNumber('stakeholder')
+    ->name('training.stakeholders.show');
