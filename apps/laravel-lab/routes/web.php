@@ -22,3 +22,8 @@ Route::get('/training/stakeholders', [StakeholderController::class, 'index'])
 Route::get('/training/stakeholders/{stakeholder}', [StakeholderController::class, 'show'])
     ->whereNumber('stakeholder')
     ->name('training.stakeholders.show');
+
+Route::post('/training/stakeholders/validate', [StakeholderController::class, 'validateStore'])
+    ->name('training.stakeholders.validate.store');
+Route::put('/training/stakeholders/{stakeholder}/validate', [StakeholderController::class, 'validateUpdate'])  
+    ->name('training.stakeholders.validate.update');
