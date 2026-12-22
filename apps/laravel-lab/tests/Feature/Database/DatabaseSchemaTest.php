@@ -2,6 +2,7 @@
 namespace Tests\Feature\Database;
 
 use App\Models\Stakeholder;
+use App\Models\Organization;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Database\QueryException;
@@ -10,10 +11,10 @@ use Illuminate\Support\Facades\DB;
 class DatabaseSchemaTest extends TestCase {
     use RefreshDatabase;
 
-    protected $seed = true;
-
-    
+   
     public function test_row_counts(): void {
+        $this->seed();
+
         $this->assertDatabaseCount('organizations', 3);
         $this->assertDatabaseCount('stakeholders', 15);
     }
@@ -34,10 +35,10 @@ class DatabaseSchemaTest extends TestCase {
     }
 
     public function test_email_unique(): void {
-        $orgId = DB::table('organizations')->value('id');
+        $org = Organization::factory()->create();
 
         $stakeholder = [
-            'organization_id' => $orgId,
+            'organization_id' => $org->id,
             'name' => 'Test Stakeholder',
             'email' => 'duplicate@example.test',
             'role' => 'developer',
