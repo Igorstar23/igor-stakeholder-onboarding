@@ -165,4 +165,24 @@ class StakeholderQueryTest extends TestCase
         $this->assertIsBool($stakeholder->active);
         $this->assertTrue($stakeholder->active);
     }
+
+    public function test_get_stakeholders_search_with_case_insensitive(): void {
+        $org = Organization::factory()->create();
+
+        Stakeholder::factory()->create([
+            'organization_id' => $org->id,
+            'name' => 'Carmen Smith',
+            'email' => 'carmen@gmail.com',
+        ]);
+
+        $response = $this->getJson('/training/stakeholders/query?search=carmen');
+        $response->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.name', 'Carmen Smith');
+
+        $response = $this->getJson('/training/stakeholders/query?search=cARMEN');
+        $response->assertOk()
+            ->assertJsonCount(1)
+            ->assertJsonPath('0.name', 'Carmen Smith');
+    }
 }
