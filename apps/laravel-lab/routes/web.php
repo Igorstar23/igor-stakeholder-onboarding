@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Training\InfoController;
 use App\Http\Controllers\Training\StakeholderController;
+use App\Http\Controllers\Training\StakeholderQueryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,3 +28,6 @@ Route::post('/training/stakeholders/validate', [StakeholderController::class, 'v
     ->name('training.stakeholders.validate.store');
 Route::put('/training/stakeholders/{stakeholder}/validate', [StakeholderController::class, 'validateUpdate'])  
     ->name('training.stakeholders.validate.update');
+
+Route::get('/training/stakeholders/query', [StakeholderQueryController::class, 'query'])
+    ->name('training.stakeholders.query');
