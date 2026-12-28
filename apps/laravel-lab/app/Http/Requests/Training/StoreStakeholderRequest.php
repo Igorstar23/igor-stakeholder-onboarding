@@ -24,6 +24,7 @@ class StoreStakeholderRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'organization_id' => ['required', 'integer', 'exists:organizations,id'],
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:255'],
             'role' => ['required', 'in:frontend,backend,fullstack'],

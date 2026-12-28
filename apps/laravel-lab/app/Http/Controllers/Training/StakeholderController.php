@@ -2,9 +2,8 @@
     
 namespace App\Http\Controllers\Training;
 use App\Http\Controllers\Controller;
-
-use App\Http\Requests\Training\StoreStakeholderRequest;
-use App\Http\Requests\Training\UpdateStakeholderRequest;
+use App\Http\Requests\Training\ValidateStakeholderStoreRequest;
+use App\Http\Requests\Training\ValidateStakeholderUpdateRequest;
 
 class StakeholderController extends Controller {
     private const STAKEHOLDERS = [
@@ -39,13 +38,13 @@ class StakeholderController extends Controller {
         abort(404);
     }
 
-    public function validateStore(StoreStakeholderRequest $request) {
+    public function validateStore(ValidateStakeholderStoreRequest $request) {
         return response()->json([
             'data' => $request->validated(),
         ]);
     }
 
-    public function validateUpdate(UpdateStakeholderRequest $request, int $stakeholder) {
+    public function validateUpdate(ValidateStakeholderUpdateRequest $request, int $stakeholder) {
         return response()->json([
             'data' => $request->validated(),
         ]);

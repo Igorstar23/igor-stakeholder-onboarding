@@ -1,5 +1,10 @@
 <?php
 
+use App\Models\Stakeholder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 test('stakeholders endpoint returns all records', function () {
     $response = $this->get('/training/stakeholders');
 
@@ -12,15 +17,15 @@ test('stakeholders endpoint returns all records', function () {
 });
 
 test('stakeholders show returns records with specific id', function () {
-    $response = $this->get('/training/stakeholders/1');
+    $stakeholder = Stakeholder::factory()->create();
+
+    $response = $this->get('/training/stakeholders/' . $stakeholder->id);
 
     $response->assertStatus(200);
-    $response->assertExactJson([
-        'data' => [
-            'id' => 1, 
-            'name' => 'Jhon', 
-            'role' => 'backend'
-        ]
+    $response->assertJson([
+        'id' => $stakeholder->id,
+        'name' => $stakeholder->name,
+        'role' => $stakeholder->role,
     ]);
 });
 
@@ -38,8 +43,8 @@ test('stakeholders show returns 404 for invalid format id', function () {
 
 test('stakeholders named route generation gives correct urls', function () {
     
-    expect(route('training.stakeholders.index'))
+    expect(route('stakeholders.index'))
         ->toBe(url('/training/stakeholders'));
-    expect(route('training.stakeholders.show', ['stakeholder'=>1]))
+    expect(route('stakeholders.show', ['stakeholder'=>1]))
         ->toBe(url('/training/stakeholders/1'));
 });

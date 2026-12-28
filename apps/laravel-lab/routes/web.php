@@ -4,7 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Training\InfoController;
 use App\Http\Controllers\Training\OrganizationStakeholderController;
 use App\Http\Controllers\Training\StakeholderController;
+use App\Http\Controllers\Training\StakeholderCrudController;
 use App\Http\Controllers\Training\StakeholderQueryController;
+
+Route::pattern('stakeholder', '[0-9]+');
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,7 +18,6 @@ Route::get('/health', function () {
         'status' => 'ok'
     ]);
 });
-
 
 Route::get('/training/info', [InfoController::class, 'info']);
 
@@ -37,3 +39,5 @@ Route::get('/training/organizations/stakeholders', [OrganizationStakeholderContr
     ->name('training.organizations.stakeholders.index');
 Route::post('/training/organizations/{organization}/stakeholders', [OrganizationStakeholderController::class, 'store'])
     ->name('training.organizations.stakeholders.store');
+
+Route::apiResource('/training/stakeholders', StakeholderCrudController::class);
