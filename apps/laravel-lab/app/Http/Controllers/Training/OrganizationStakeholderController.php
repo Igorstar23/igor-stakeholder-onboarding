@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Training;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Training\StoreOrganizationStakeholderRequest;
 use App\Http\Requests\Training\StoreStakeholderRequest;
 use App\Models\Organization;
-use Illuminate\Http\Request;
+
 
 class OrganizationStakeholderController extends Controller
 {
@@ -14,7 +15,7 @@ class OrganizationStakeholderController extends Controller
         return response()->json($org);
     }
 
-    public function store(StoreStakeholderRequest $request, Organization $organization) {
+    public function store(StoreOrganizationStakeholderRequest $request, Organization $organization) {
         $stakeholder = $organization->stakeholders()->create(
             $request->validated()
         );

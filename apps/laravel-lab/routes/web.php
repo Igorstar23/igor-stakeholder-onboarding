@@ -7,6 +7,8 @@ use App\Http\Controllers\Training\StakeholderController;
 use App\Http\Controllers\Training\StakeholderCrudController;
 use App\Http\Controllers\Training\StakeholderQueryController;
 
+Route::pattern('stakeholder', '[0-9]+');
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -16,7 +18,6 @@ Route::get('/health', function () {
         'status' => 'ok'
     ]);
 });
-
 
 Route::get('/training/info', [InfoController::class, 'info']);
 
