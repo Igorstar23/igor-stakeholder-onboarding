@@ -13,6 +13,7 @@ class Stakeholder extends Model
 
     protected $fillable = [
         'organization_id',
+        'user_id',
         'name',
         'email',
         'role',
@@ -30,6 +31,10 @@ class Stakeholder extends Model
 
     public function  organization(): BelongsTo {
         return $this->belongsTo(Organization::class);
+    }
+
+    public function user(): BelongsTo {
+        return $this->belongsTo(User::class);
     }
 
     public function scopeActive(Builder $query, bool $active):void {

@@ -16,9 +16,10 @@ class OrganizationStakeholderController extends Controller
     }
 
     public function store(StoreOrganizationStakeholderRequest $request, Organization $organization) {
-        $stakeholder = $organization->stakeholders()->create(
-            $request->validated()
-        );
+        $stakeholder = $organization->stakeholders()->create([
+            ...$request->validated(),
+            'user_id' => $request->user()->id
+        ]);
         return response()->json($stakeholder, 201);
     }
 }

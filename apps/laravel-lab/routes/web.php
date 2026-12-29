@@ -35,9 +35,13 @@ Route::put('/training/stakeholders/{stakeholder}/validate', [StakeholderControll
 Route::get('/training/stakeholders/query', [StakeholderQueryController::class, 'query'])
     ->name('training.stakeholders.query');
 
-Route::get('/training/organizations/stakeholders', [OrganizationStakeholderController::class, 'index'])
-    ->name('training.organizations.stakeholders.index');
-Route::post('/training/organizations/{organization}/stakeholders', [OrganizationStakeholderController::class, 'store'])
-    ->name('training.organizations.stakeholders.store');
+Route::middleware('auth')->group(function() {
+    Route::post('/training/organizations/{organization}/stakeholders', [OrganizationStakeholderController::class, 'store'])
+        ->name('training.organizations.stakeholders.store');
+    Route::get('/training/organizations/stakeholders', [OrganizationStakeholderController::class, 'index'])
+        ->name('training.organizations.stakeholders.index');
+});
 
-Route::apiResource('/training/stakeholders', StakeholderCrudController::class);
+Route::middleware('auth')->group(function() {
+    Route::apiResource('/training/stakeholders', StakeholderCrudController::class);
+});

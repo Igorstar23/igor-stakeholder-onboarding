@@ -6,10 +6,17 @@ use App\Models\Stakeholder;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Training\StoreStakeholderRequest;
 use App\Http\Requests\Training\UpdateStakeholderRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class StakeholderCrudController extends Controller
 {
+    use AuthorizesRequests;
+
+    public function __construct() {
+        $this->authorizeResource(Stakeholder::class, 'stakeholder');
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -38,7 +45,7 @@ class StakeholderCrudController extends Controller
      */
     public function store(StoreStakeholderRequest $request)
     {
-        $stakeholder = Stakeholder::create($request->validated());
+        $stakeholder = $request->user()->stakeholders()->create($request->validated());
         return response()->json($stakeholder, 201);
     }
 
