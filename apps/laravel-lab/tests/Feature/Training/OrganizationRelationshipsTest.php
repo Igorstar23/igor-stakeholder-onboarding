@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Training;
 
+use App\Models\User;
 use App\Models\Organization;
 use App\Models\Stakeholder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,6 +12,11 @@ use Tests\TestCase;
 class OrganizationRelationshipsTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function setUp(): void {
+        parent::setUp();
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_organizations_count_queries(): void {
         $orgs = Organization::factory()

@@ -1,9 +1,12 @@
 <?php
 
+use App\Models\User;
 use App\Models\Stakeholder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(RefreshDatabase::class);
+uses(RefreshDatabase::class)->beforeEach(function () {
+    $this->actingAs(User::factory()->create());
+});
 
 test('stakeholders endpoint returns all records', function () {
     $response = $this->get('/training/stakeholders');

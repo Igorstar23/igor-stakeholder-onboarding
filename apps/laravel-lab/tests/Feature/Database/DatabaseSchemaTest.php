@@ -3,15 +3,16 @@ namespace Tests\Feature\Database;
 
 use App\Models\Stakeholder;
 use App\Models\Organization;
+use App\Models\User;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Override;
 
 class DatabaseSchemaTest extends TestCase {
     use RefreshDatabase;
 
-   
     public function test_row_counts(): void {
         $this->seed();
 
@@ -36,9 +37,11 @@ class DatabaseSchemaTest extends TestCase {
 
     public function test_email_unique(): void {
         $org = Organization::factory()->create();
+        $user = User::factory()->create();
 
         $stakeholder = [
             'organization_id' => $org->id,
+            'user_id' => $user->id,
             'name' => 'Test Stakeholder',
             'email' => 'duplicate@example.test',
             'role' => 'developer',
