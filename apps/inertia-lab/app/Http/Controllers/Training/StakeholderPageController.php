@@ -26,16 +26,16 @@ class StakeholderPageController extends Controller
 
     public function show(Stakeholder $stakeholder): Response {
         $stakeholder->load('organization');
-        
-        return Inertia::render('/training/stakeholders/show', [
-            'stakeholders' => [
+
+        return Inertia::render('training/stakeholders/show', [
+            'stakeholder' => [
                 'id' => $stakeholder->id,
                 'name' => $stakeholder->name,
                 'email' => $stakeholder->email,
                 'role' => $stakeholder->role,
                 'influence' => $stakeholder->influence,
                 'active' => $stakeholder->active,
-                'notes' => $stakeholder->note,
+                'notes' => $stakeholder->notes,
                 'organization' => $stakeholder->organization->name
             ]
         ]);
