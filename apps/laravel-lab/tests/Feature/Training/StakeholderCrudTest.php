@@ -1,10 +1,13 @@
 <?php
 
+use App\Models\User;
 use App\Models\Organization;
 use App\Models\Stakeholder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(RefreshDatabase::class);
+uses(RefreshDatabase::class)->beforeEach(function () {
+    $this->actingAs(User::factory()->create());
+});
 
 test('stakeholders get list', function () {
     $org = Organization::factory()->create();
@@ -290,12 +293,11 @@ test('stakeholder show invalid id', function () {
 test('stakeholder update', function () {
     $org = Organization::factory()->create();
 
-    $stakeholder = Stakeholder::factory()->create([
-        'organization_id' => $org->id,
-        'name' => 'John Smith',
-        'email' => 'john@example.com',
-        'role' => 'frontend',
-        'influence' => 2,
+    $stakeholder = Stakeholder::factory()->for($org)->for(auth()->user())->create([
+            'name' => 'John Smith',
+            'email' => 'john@example.com',
+            'role' => 'frontend',
+            'influence' => 2,
     ]);
 
     $data = [
@@ -365,9 +367,7 @@ test('update missing stakeholder returns 404', function () {
 test('stakeholder delete', function () {
     $org = Organization::factory()->create();
 
-    $stakeholder = Stakeholder::factory()->create([
-        'organization_id' => $org->id,
-    ]);
+    $stakeholder = Stakeholder::factory()->for($org)->for(auth()->user())->create();
 
     $response = $this->deleteJson("/training/stakeholders/{$stakeholder->id}");
 

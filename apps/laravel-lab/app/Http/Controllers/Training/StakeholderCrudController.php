@@ -6,15 +6,21 @@ use App\Models\Stakeholder;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Training\StoreStakeholderRequest;
 use App\Http\Requests\Training\UpdateStakeholderRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 
 class StakeholderCrudController extends Controller
 {
+    use AuthorizesRequests;
+
+    
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Stakeholder::class);
+
         $query = Stakeholder::query()->with('organization')->orderedByInfluence();
 
         if ($request->filled('search')) $query->search($request->input('search'));
@@ -29,6 +35,8 @@ class StakeholderCrudController extends Controller
      */
     public function show(Stakeholder $stakeholder)
     {
+        $this->authorize('view', $stakeholder);
+
         $stakeholder->load('organization');
         return response()->json($stakeholder);
     }
@@ -38,7 +46,9 @@ class StakeholderCrudController extends Controller
      */
     public function store(StoreStakeholderRequest $request)
     {
-        $stakeholder = Stakeholder::create($request->validated());
+        $this->authorize('create', Stakeholder::class);
+
+        $stakeholder = $request->user()->stakeholders()->create($request->validated());
         return response()->json($stakeholder, 201);
     }
 
@@ -47,6 +57,8 @@ class StakeholderCrudController extends Controller
      */
     public function update(UpdateStakeholderRequest $request, Stakeholder $stakeholder)
     {
+        $this->authorize('update', $stakeholder);
+
         $stakeholder->update($request->validated());
         $stakeholder->load('organization');
         return response()->json($stakeholder);
@@ -57,6 +69,8 @@ class StakeholderCrudController extends Controller
      */
     public function destroy(Stakeholder $stakeholder)
     {
+        $this->authorize('delete', $stakeholder);
+        
         $stakeholder->delete();
         return response()->noContent();
     }

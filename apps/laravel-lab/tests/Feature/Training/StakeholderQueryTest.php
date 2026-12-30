@@ -4,6 +4,7 @@ namespace Tests\Feature\Training;
 
 use App\Models\Organization;
 use App\Models\Stakeholder;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -148,9 +149,11 @@ class StakeholderQueryTest extends TestCase
 
     public function test_stakeholders_mass_assigment_casts(): void {
         $org = Organization::factory()->create();
+        $user = User::factory()->create();
 
         $stakeholder = Stakeholder::create([
             'organization_id' => $org->id,
+            'user_id' => $user->id,
             'name' => 'John Kage',
             'email' => 'john@gmail.com',
             'role' => 'backend',

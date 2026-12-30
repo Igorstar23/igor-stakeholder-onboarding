@@ -17,6 +17,12 @@ class UserFactory extends Factory
      */
     protected static ?string $password;
 
+    public function admin(): static {
+        return $this->state(fn(array $attr) => [
+            'is_admin' => true
+        ]);
+    }
+
     /**
      * Define the model's default state.
      *
